@@ -26,13 +26,6 @@ public class CalendarInterceptor implements HandlerInterceptor {
     private Integer close;
 
     @Override
-    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
-            @Nullable ModelAndView modelAndView) throws Exception {
-
-        
-    }
-
-    @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
         
@@ -61,7 +54,7 @@ public class CalendarInterceptor implements HandlerInterceptor {
         message.append(close);
         message.append("horas.");
         data.put("message", message.toString());
-        data.put("date", new Date());
+        data.put("date", new Date().toString());
         
         response.setContentType("application/json");
         response.setStatus(401);
